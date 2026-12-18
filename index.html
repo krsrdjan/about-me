@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CV and professional profile of Srdjan Krsmanović, Lead Software Engineer and software architect.">
+  <title>Srdjan Krsmanović — Software Engineering CV</title>
+  <style>
+    :root {
+      --ink: #17211e;
+      --muted: #5d6864;
+      --paper: #f4f1e8;
+      --card: rgba(255, 255, 255, .78);
+      --line: #d8d4c8;
+      --accent: #bd5b36;
+      --accent-dark: #883922;
+      --teal: #2f6862;
+      --teal-soft: #dceae7;
+      --gold: #d5a84d;
+      --shadow: 0 20px 55px rgba(40, 48, 44, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 5%, rgba(213, 168, 77, .18), transparent 26rem),
+        radial-gradient(circle at 95% 22%, rgba(47, 104, 98, .13), transparent 30rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 24px auto;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid rgba(23, 33, 30, .08);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(270px, .75fr);
+      gap: 56px;
+      padding: clamp(48px, 8vw, 96px);
+      background:
+        linear-gradient(115deg, rgba(23, 33, 30, .98), rgba(23, 33, 30, .91)),
+        repeating-linear-gradient(90deg, transparent 0 44px, rgba(255,255,255,.03) 45px);
+      color: #fff;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -130px;
+      width: 320px;
+      height: 320px;
+      border: 1px solid rgba(213, 168, 77, .25);
+      border-radius: 50%;
+      box-shadow: 0 0 0 40px rgba(213, 168, 77, .035), 0 0 0 80px rgba(213, 168, 77, .025);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      color: #e5bc6c;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.2rem, 7vw, 6.6rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .93;
+    }
+
+    .role {
+      max-width: 760px;
+      margin: 26px 0 0;
+      color: #ced8d4;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      line-height: 1.55;
+    }
+
+    .hero-aside {
+      position: relative;
+      z-index: 1;
+      align-self: end;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 18px;
+      background: rgba(255,255,255,.07);
+    }
+
+    .hero-aside strong {
+      display: block;
+      margin-bottom: 14px;
+      color: #e5bc6c;
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero-aside p {
+      margin: 0;
+      color: #edf2f0;
+      font-size: .95rem;
+    }
+
+    .hero-aside .location {
+      display: block;
+      margin-top: 18px;
+      color: #b5c7c2;
+      font-size: .85rem;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 56px;
+      padding: clamp(42px, 7vw, 82px) clamp(28px, 7vw, 96px) 96px;
+    }
+
+    .sidebar {
+      position: relative;
+    }
+
+    .sidebar-inner {
+      position: sticky;
+      top: 24px;
+    }
+
+    section { margin-bottom: 64px; }
+    section:last-child { margin-bottom: 0; }
+
+    h2 {
+      margin: 0 0 26px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 500;
+      letter-spacing: -.025em;
+      line-height: 1.05;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.35;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .summary {
+      margin: 0;
+      color: #39453f;
+      font-size: clamp(1.08rem, 1.8vw, 1.28rem);
+      line-height: 1.8;
+    }
+
+    .summary strong {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .skill-group { margin-bottom: 30px; }
+
+    .skill-group h3 {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      padding: 7px 11px;
+      border: 1px solid #ccd8d5;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: #285650;
+      font-size: .78rem;
+      font-weight: 650;
+      line-height: 1.25;
+    }
+
+    .snapshot {
+      margin-top: 38px;
+      padding: 22px;
+      border-left: 3px solid var(--gold);
+      background: rgba(213, 168, 77, .09);
+    }
+
+    .snapshot p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .snapshot p:last-child { margin-bottom: 0; }
+
+    .snapshot b {
+      display: block;
+      color: var(--ink);
+      font-size: .95rem;
+    }
+
+    .experience {
+      position: relative;
+      padding-left: 34px;
+    }
+
+    .experience::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      left: 7px;
+      width: 1px;
+      background: linear-gradient(var(--accent), var(--line) 85%);
+    }
+
+    .job {
+      position: relative;
+      margin-bottom: 48px;
+      padding: 0 0 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .job:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .job::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: -34px;
+      width: 15px;
+      height: 15px;
+      border: 4px solid var(--paper);
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .job-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .job h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 600;
+    }
+
+    .date {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #ece5d6;
+      color: #6b5533;
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+
+    .job p {
+      margin: 0 0 14px;
+      color: #46514d;
+    }
+
+    .project {
+      margin-top: 22px;
+      padding: 22px;
+      border: 1px solid #dedbd1;
+      border-radius: 14px;
+      background: rgba(255,255,255,.44);
+    }
+
+    .project h4 {
+      margin: 0 0 8px;
+      color: var(--teal);
+      font-size: .9rem;
+      letter-spacing: .02em;
+    }
+
+    .project ul,
+    .plain-list {
+      padding: 0;
+      margin: 12px 0 0;
+      list-style: none;
+    }
+
+    .project li,
+    .plain-list li {
+      position: relative;
+      margin: 7px 0;
+      padding-left: 18px;
+      color: #46514d;
+    }
+
+    .project li::before,
+    .plain-list li::before {
+      content: "";
+      position: absolute;
+      top: .72em;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .tech {
+      display: block;
+      margin-top: 14px;
+      color: var(--accent-dark);
+      font-size: .78rem;
+      font-weight: 750;
+      line-height: 1.55;
+    }
+
+    .education-card {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 22px;
+      align-items: start;
+      padding: 26px;
+      border: 1px solid #dad5c7;
+      border-radius: 16px;
+      background: rgba(255,255,255,.5);
+    }
+
+    .degree-mark {
+      display: grid;
+      place-items: center;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .education-card h3 {
+      margin-bottom: 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+    }
+
+    .education-card p {
+      margin: 3px 0;
+      color: var(--muted);
+    }
+
+    .education-card .year {
+      color: var(--accent-dark);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .credential-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .credential {
+      padding: 18px;
+      border-left: 3px solid var(--teal);
+      background: rgba(220,234,231,.55);
+    }
+
+    .credential strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: .9rem;
+    }
+
+    .credential span {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .publication {
+      padding: 24px;
+      border: 1px solid #d9d3c5;
+      border-radius: 14px;
+      background: rgba(255,255,255,.45);
+    }
+
+    .publication p {
+      margin: 0;
+      color: #46514d;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px clamp(28px, 7vw, 96px);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; }
+      .hero-aside { max-width: 530px; }
+      .content { grid-template-columns: 1fr; gap: 42px; }
+      .sidebar-inner { position: static; }
+      .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+      .snapshot { margin-top: 0; }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+      }
+      .hero { padding: 48px 24px 56px; }
+      .content { padding: 42px 24px 64px; }
+      .sidebar { display: block; }
+      .snapshot { margin-top: 34px; }
+      .job-head { display: block; }
+      .date { display: inline-block; margin-top: 10px; }
+      .education-card { grid-template-columns: 1fr; }
+      .credential-grid { grid-template-columns: 1fr; }
+      footer { display: block; padding: 22px 24px; }
+    }
+
+    @media print {
+      @page { margin: 10mm; }
+      body { background: #fff; font-size: 10pt; }
+      .page { width: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+      .hero { padding: 30px 34px; break-after: avoid; }
+      h1 { font-size: 44pt; }
+      .content { padding: 34px; gap: 28px; }
+      .sidebar-inner { position: static; }
+      .job, .project, .education-card, .credential, .publication { break-inside: avoid; }
+      footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Professional profile</p>
+        <h1>Srdjan<br>Krsmanović</h1>
+        <p class="role">Lead Software Engineer · Software Architect · Technical Lead · Java, Spring &amp; Enterprise Search</p>
+      </div>
+      <aside class="hero-aside">
+        <strong>Engineering philosophy</strong>
+        <p>End-to-end ownership, reliable architecture, practical modernization, and teams that learn continuously.</p>
+        <span class="location">Serbia · English, Serbian, German</span>
+      </aside>
+    </header>
+
+    <div class="content">
+      <aside class="sidebar">
+        <div class="sidebar-inner">
+          <section>
+            <p class="section-kicker">Core expertise</p>
+            <div class="skill-group">
+              <h3>Architecture &amp; leadership</h3>
+              <ul class="tags">
+                <li>Software Architecture</li>
+                <li>System Design</li>
+                <li>Distributed Systems</li>
+                <li>Microservices</li>
+                <li>Technical Leadership</li>
+                <li>Team Leading</li>
+                <li>Mentoring</li>
+                <li>Code Reviews</li>
+                <li>Release Management</li>
+                <li>Scrum / Agile</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Languages &amp; frameworks</h3>
+              <ul class="tags">
+                <li>Java 6–17</li>
+                <li>Spring Boot</li>
+                <li>Spring</li>
+                <li>Java EE</li>
+                <li>JUnit 5</li>
+                <li>React</li>
+                <li>ReactJS</li>
+                <li>Angular 14</li>
+                <li>Next.js</li>
+                <li>Android</li>
+                <li>Ruby</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Data &amp; search</h3>
+              <ul class="tags">
+                <li>Oracle</li>
+                <li>MySQL</li>
+                <li>Elasticsearch</li>
+                <li>MongoDB</li>
+                <li>Cassandra</li>
+                <li>Neo4j</li>
+                <li>JMS</li>
+                <li>Jasper Reports</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Platform &amp; delivery</h3>
+              <ul class="tags">
+                <li>AWS</li>
+                <li>Kubernetes</li>
+                <li>Docker</li>
+                <li>Docker Compose</li>
+                <li>Terraform</li>
+                <li>Helm</li>
+                <li>GitHub Actions</li>
+                <li>GitLab CI/CD</li>
+                <li>Prometheus</li>
+                <li>Grafana</li>
+                <li>Kibana</li>
+                <li>Nginx</li>
+                <li>Linux</li>
+                <li>OpenSUSE</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Tools &amp; ecosystem</h3>
+              <ul class="tags">
+                <li>Maven</li>
+                <li>Gradle</li>
+                <li>Git</li>
+                <li>SVN</li>
+                <li>JUnit</li>
+                <li>Cypress</li>
+                <li>Keycloak</li>
+                <li>DocuSign</li>
+                <li>OSGi</li>
+                <li>Karaf</li>
+                <li>Chef</li>
+                <li>Quarkus</li>
+                <li>Liferay</li>
+                <li>JBoss</li>
+                <li>Tomcat</li>
+                <li>Amadeus</li>
+                <li>CQ / AEM</li>
+                <li>CRX</li>
+              </ul>
+            </div>
+          </section>
+
+          <div class="snapshot">
+            <p><b>19+ years</b> software engineering experience</p>
+            <p><b>End-to-end</b> design, delivery, release &amp; support</p>
+            <p><b>Enterprise</b> search, portals, ERP &amp; distributed systems</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main">
+        <section id="about">
+          <p class="section-kicker">About</p>
+          <h2>Building dependable software at enterprise scale.</h2>
+          <p class="summary">As a <strong>Lead Software Engineer</strong>, I design, build, and evolve business-critical software using Java and the Spring ecosystem. I take end-to-end ownership of features, modernization, performance, scalability, maintainability, and quality. My work spans RESTful services, distributed systems, enterprise search, data platforms, and cross-functional technical leadership. I also mentor engineers, lead code reviews, contribute to architecture, and help teams balance engineering excellence with business priorities.</p>
+        </section>
+
+        <section id="experience">
+          <p class="section-kicker">Career timeline</p>
+          <h2>Professional experience</h2>
+          <div class="experience">
+            <article class="job">
+              <div class="job-head">
+                <h3>Lead Software Engineer</h3>
+                <span class="date">Apr 2023 — Present</span>
+              </div>
+              <div class="project">
+                <h4>Trademark Search Platform Migration · Technical Lead / Owner</h4>
+                <ul>
+                  <li>Led a business-critical migration from a legacy platform to a modern microservice architecture.</li>
+                  <li>Owned the application end-to-end: solution design, feature development, release coordination, production support, stakeholder communication, and maintenance.</li>
+                  <li>Improved performance, scalability, and maintainability through refactoring and continuous feature delivery.</li>
+                  <li>Coordinated integrations and aligned technical solutions across multiple systems and teams.</li>
+                  <li>Mentored a small engineering team through technical guidance, code reviews, and knowledge sharing.</li>
+                </ul>
+                <span class="tech">Java · Spring Boot · Oracle · Elasticsearch · MongoDB · Microservices · Asynchronous processing · Multithreading · Distributed systems</span>
+              </div>
+              <div class="project">
+                <h4>Core Search Engine · Senior Software Engineer</h4>
+                <ul>
+                  <li>Developed features and maintained core components of an enterprise search platform used across multiple products.</li>
+                  <li>Contributed to search initiatives across technologies and business domains.</li>
+                  <li>Built high-performance search functionality with concurrency, asynchronous communication, and scalable distributed design.</li>
+                  <li>Collaborated across engineering teams to deliver reliable, maintainable search capabilities.</li>
+                </ul>
+                <span class="tech">Java · Spring Boot · Oracle · Elasticsearch · Containerized development · Concurrent systems · Distributed systems</span>
+              </div>
+            </article>
+
+            <article class="job">
+              <div class="job-head">
+                <h3>Software Architect</h3>
+                <span class="date">Jan 2022 — Apr 2023</span>
+              </div>
+              <div class="project">
+                <h4>Liferay Portal → Spring Boot / React / Elasticsearch Migration</h4>
+                <ul>
+                  <li>Designed the transition path and work breakdown for each module of the existing portal.</li>
+                  <li>Maintained the current Liferay portal while developing Spring Boot microservices.</li>
+                  <li>Created Cypress end-to-end tests and fed results into Elasticsearch.</li>
+                  <li>Established good development practices, onboarding sessions, knowledge sharing, coding sessions, and team education.</li>
+                </ul>
+                <span class="tech">Java 8 / 11 · Liferay · Spring Boot · ReactJS · Elasticsearch · Quarkus · Cypress · MySQL · Docker Compose · Kibana · Metrics</span>
+              </div>
+              <div class="project">
+                <h4>Legacy Liferay Project Migration &amp; Rebuild</h4>
+                <ul>
+                  <li>Reconstructed the project from legacy database and source code, then migrated it to the latest Liferay version.</li>
+                  <li>Created a GitHub Actions CI/CD pipeline and cloud deployment using Docker Compose.</li>
+                  <li>Orchestrated Nginx, Liferay, Elasticsearch, and database services on a cloud VM.</li>
+                </ul>
+                <span class="tech">Java 11 · Liferay · Elasticsearch · MySQL · Docker Compose · Nginx · GitHub Actions</span>
+              </div>
+              <div class="project">
+                <h4>Spring Boot / Angular / Cassandra Platform</h4>
+                <ul>
+                  <li>Developed and maintained features across Spring Boot and Angular 14.</li>
+                  <li>Migrated legacy Angular front end into a standalone microservice.</li>
+                  <li>Moved the old database to Elasticsearch and maintained GitLab / Docker Compose delivery.</li>
+                  <li>Used Neo4j and MongoDB for configuration storage.</li>
+                </ul>
+                <span class="tech">Java 17 · Spring Boot · Angular 14 · JUnit 5 · Elasticsearch · Cassandra · MongoDB · Neo4j · Docker Compose · GitLab</span>
+              </div>
+            </article>
+
+            <article class="job">
+              <div class="job-head">
+                <h3>Senior IT Consultant · Team Lead · Release Manager</h3>
+                <span class="date">Jul 2020 — Jan 2022</span>
+              </div>
+              <div class="project">
+                <h4>Internal Architecture Course &amp; Reference Architecture</h4>
+                <ul>
+                  <li>Built a standalone architecture-learning project with a complete modern stack.</li>
+                  <li>Designed orchestration with Kubernetes and Terraform Helm charts.</li>
+                </ul>
+                <span class="tech">Java 17 · React · Spring Boot · MongoDB · Keycloak · Docker · Kubernetes · Terraform · Helm · Prometheus · Grafana</span>
+              </div>
+              <div class="project">
+                <h4>DocuSign &amp; PDF Workflow Integration</h4>
+                <ul>
+                  <li>Designed and implemented DocuSign functionality and PDF generation in an existing Liferay portal.</li>
+                  <li>Updated the complete workflow and prepared the production go-live.</li>
+                </ul>
+                <span class="tech">Java 11 · Liferay · MySQL · Elasticsearch · DocuSign · Maven · Gradle</span>
+              </div>
+              <div class="project">
+                <h4>Full Project Transition to Another Vendor</h4>
+                <ul>
+                  <li>Defined transition steps for a running system and complete source code.</li>
+                  <li>Prepared and executed the go-live on a new cloud VM and supported the receiving team through transition.</li>
+                </ul>
+                <span class="tech">Java 11 · Liferay · MySQL · Elasticsearch · Gradle · Git</span>
+              </div>
+            </article>
+
+            <article class="job">
+              <div class="job-head">
+                <h3>Senior IT Consultant · Team Lead</h3>
+                <span class="date">Nov 2018 — Jul 2020</span>
+              </div>
+              <ul class="plain-list">
+                <li>Led a small team upgrading a Liferay portal to the latest version.</li>
+                <li>Developed new features, maintained the platform, interviewed candidates, and ran onboarding sessions.</li>
+              </ul>
+              <span class="tech">Java 8 · Liferay · MySQL · Elasticsearch · Gradle · Git</span>
+            </article>
+
+            <article class="job">
+              <div class="job-head">
+                <h3>IT Consultant</h3>
+                <span class="date">Sep 2016 — Nov 2018</span>
+              </div>
+              <ul class="plain-list">
+                <li>Worked in a remote team developing and maintaining a Liferay portal.</li>
+                <li>Interviewed candidates for engineering positions.</li>
+              </ul>
+              <span class="tech">Java 8 · Liferay · MySQL · Elasticsearch · Gradle · Git</span>
+            </article>
+
+            <article class="job">
+              <div class="job-head">
+                <h3>Senior Java Software Engineer</h3>
+                <span class="date">Mar 2014 — Sep 2016</span>
+              </div>
+              <p>Worked in a development team building a modular, scalable cloud platform for provisioning, managing, and supporting products.</p>
+              <ul class="plain-list">
+                <li>Built and maintained cloud platform components across a distributed team.</li>
+                <li>Interviewed internship and junior candidates and delivered team knowledge-sharing sessions.</li>
+              </ul>
+              <span class="tech">Java 7 · AWS · OSGi · Karaf 3.0 · MySQL · CQ / AEM · CRX · Linux scripting · Chef · Ruby · Git · Maven · Eclipse</span>
+            </article>
+
+            <article class="job">
+              <div class="job-head">
+                <h3>Android Software Engineer</h3>
+                <span class="date">Mar 2013 — Mar 2014</span>
+              </div>
+              <p>Developed and maintained core Android applications used by millions of users, collaborating with teams and solution architects across the world.</p>
+              <ul class="plain-list">
+                <li>Applied Scrum, continuous integration, and current mobile hardware/software technologies.</li>
+              </ul>
+              <span class="tech">Android · Scrum · Continuous Integration · Mobile application development</span>
+            </article>
+
+            <article class="job">
+              <div class="job-head">
+                <h3>Senior Java Software Developer · Technical Team Leader</h3>
+                <span class="date">Aug 2012 — Feb 2013</span>
+              </div>
+              <p>Provided team support, design consulting, debugging help, and technical advice to the Product Owner.</p>
+              <ul class="plain-list">
+                <li>Maintained and developed ERP features controlling more than 500 betting shops across five countries.</li>
+                <li>Covered cash flow control, financial reporting, HR, security, purchasing, and warehouse stock management.</li>
+              </ul>
+              <span class="tech">Java · ERP architecture · Team leadership · Scrum · Technical consulting</span>
+            </article>
+
+            <article class="job">
+              <div class="job-head">
+                <h3>Senior Java Software Developer</h3>
+                <span class="date">May 2008 — Feb 2013</span>
+              </div>
+              <ul class="plain-list">
+                <li>Maintained and developed core betting-rule features deployed across more than 500 betting shops in five countries.</li>
+                <li>Owned design, implementation, GUI, server, and database model work.</li>
+                <li>Implemented teletext features and new betting games.</li>
+                <li>Built a distributed ERP solution from scratch, contributing across modules and most of the financial bank module.</li>
+                <li>Parsed DOCX, PDF, XML, TXT, and CSV bank statements and built reporting and cash-flow controls.</li>
+                <li>Handled design, implementation, testing, and user documentation using Scrum.</li>
+              </ul>
+              <span class="tech">Java 6 · JBoss · Oracle · Amadeus framework/server · Tomcat · JMS · Swing · SVN · Git · Maven · Eclipse · Jasper Reports · Scrum</span>
+            </article>
+
+            <article class="job">
+              <div class="job-head">
+                <h3>Java Software Developer</h3>
+                <span class="date">Jan 2007 — May 2008</span>
+              </div>
+              <ul class="plain-list">
+                <li>Maintained and developed a transaction server for prepaid POS terminals and mobile operators.</li>
+                <li>Built reporting capabilities for POS owners.</li>
+                <li>Implemented the MEGA framework on JBoss using Java EE and JMS, including JMS communication, login, and user management.</li>
+                <li>Created a server application for tracking bus payment tickets through POS terminals.</li>
+              </ul>
+              <span class="tech">Java · Java EE · Swing · Oracle · JMS · Tomcat · JBoss · OpenSUSE · Eclipse</span>
+            </article>
+          </div>
+        </section>
+
+        <section id="education">
+          <p class="section-kicker">Education</p>
+          <h2>Academic foundation</h2>
+          <div class="education-card">
+            <div class="degree-mark">MSc<br>CS</div>
+            <div>
+              <h3>Master’s degree · Computer Software Engineering</h3>
+              <p>Faculty of Organizational Sciences</p>
+              <p class="year">2007 — 2009</p>
+            </div>
+          </div>
+          <div class="education-card" style="margin-top: 14px;">
+            <div class="degree-mark">BSc<br>CS</div>
+            <div>
+              <h3>Bachelor’s degree · Computer &amp; Information Sciences</h3>
+              <p>Faculty of Organizational Sciences</p>
+              <p class="year">2001 — 2007</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="credentials">
+          <p class="section-kicker">Credentials</p>
+          <h2>Certifications &amp; learning</h2>
+          <div class="credential-grid">
+            <div class="credential"><strong>Professional Scrum Master I</strong><span>PSM I</span></div>
+            <div class="credential"><strong>Cloud Native Twelve-Factor and Fifteen-Factor Applications</strong><span>Cloud-native architecture</span></div>
+            <div class="credential"><strong>Software Architecture: Domain-Driven Design</strong><span>Architecture &amp; design</span></div>
+            <div class="credential"><strong>Cloud Architecture: Design Decisions</strong><span>2022</span></div>
+            <div class="credential"><strong>Advanced Java Programming</strong><span>Java</span></div>
+            <div class="credential"><strong>Learning Kubernetes</strong><span>Containers &amp; orchestration</span></div>
+          </div>
+        </section>
+
+        <section id="publication">
+          <p class="section-kicker">Publication</p>
+          <h2>Research</h2>
+          <div class="publication">
+            <p><strong>Comparative analysis EJB 2.1 and EJB 3.0 technologies</strong></p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <span>Srdjan Krsmanović · Software Engineering CV</span>
+      <span>Java · Architecture · Distributed Systems · Enterprise Search</span>
+    </footer>
+  </main>
+</body>
+</html>
